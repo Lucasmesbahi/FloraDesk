@@ -1,3 +1,8 @@
 import { DATA } from "./api.js";
+import { renderPlants } from "./render.js";
 
-DATA();
+const plants = await DATA();
+
+console.log(plants);
+
+renderPlants(plants.plants);
