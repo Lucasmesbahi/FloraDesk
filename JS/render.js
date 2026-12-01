@@ -7,7 +7,7 @@ export function renderPlants(Plants) {
                 <img 
                     src="${plant.image}" 
                     alt="${plant.name}"
-                    class="w-full h-40 object-cover rounded-md"
+                    class="w-full h-40  rounded-md"
                 >
 
                 <div class="p-2">
@@ -19,24 +19,13 @@ export function renderPlants(Plants) {
                         ${plant.scientificName}
                     </p>
 
-                    <p class="mt-3 text-sm">
-                        Category: ${plant.category}
-                    </p>
-
-                    <p class="text-sm">
-                        Exposition: ${plant.exposition}
-                    </p>
-
-                    <p class="text-sm">
-                        Arrosage: ${plant.watering}
-                    </p>
 
                     <p class="mt-3">
                         Quantity: ${plant.quantity}
                     </p>
 
-                    <p class="mt-1 font-semibold">
-                        Price: ${plant.price} DH
+                    <p class="mt-1 font-semibold flex justify-end border border-b-emerald-600 rounded-lg bg-emerald-400 pr-2 ">
+                        Prix: ${plant.price} DH
                     </p>
                 </div>
 
