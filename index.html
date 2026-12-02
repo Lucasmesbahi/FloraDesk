@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -14,22 +13,21 @@
     <aside class="w-60 min-h-screen bg-[#1F573D] text-white p-6 flex flex-col">
 
         <img
-            class="w-50 h-36 object-contain object-left"
+            class="w-50 h-36 object-contain"
             src="./assets/images/logo.png"
             alt="FloraDesk logo"
         >
 
-        <p class="text-xs text-[#E5E5E5] font-bold mt-6 ">
+        <p class="text-xs text-[#E5E5E5] font-bold mt-6">
             NURSERY MANAGEMENT
         </p>
 
-        <nav class="mt-10 ">
-            <a class="block p-3 rounded-lg bg-[#4A875C]"> Dashboard</a>
+        <nav class="mt-10">
+            <a class="block p-3 rounded-lg bg-[#4A875C]">Dashboard</a>
             <a class="block p-3 rounded-lg hover:bg-[#4A875C]">Inventaire</a>
-            <a class="block p-3 rounded-lg hover:bg-[#4A875C]"> Arrosage </a>
-            <a class="block p-3 rounded-lg hover:bg-[#4A875C]"> Météo agricole </a>
+            <a class="block p-3 rounded-lg hover:bg-[#4A875C]">Arrosage</a>
+            <a class="block p-3 rounded-lg hover:bg-[#4A875C]">Météo agricole</a>
         </nav>
-
 
     </aside>
 
@@ -42,7 +40,7 @@
 
         <section class="mt-8">
             <h2 class="font-bold text-xl">
-                Bonjour, bienvenue à FloraDesk 
+                Bonjour, bienvenue à FloraDesk
             </h2>
             <p class="text-gray-500 mt-2">
                 Voici un aperçu de votre pépinière aujourd’hui.
@@ -51,55 +49,113 @@
 
         <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-8">
 
-            <div class="bg-white rounded-xl p-5">
-                <p class="text-sm text-gray-500"> Références</p>
-                <h3 class="text-3xl font-bold mt-4">128</h3>
+            <div class="rounded-xl p-5 bg-[#dbbe1ca9]">
+                <p class="text-sm text-gray-500">Références</p>
+                <h3 class="text-3xl font-bold mt-4">--</h3>
             </div>
 
-            <div class="bg-white rounded-xl p-5">
-                <p class="text-sm text-gray-500"> Unités en stock</p>
+            <div class="rounded-xl p-5 bg-[#d43636a9]">
+                <p class="text-sm text-gray-500">Unités en stock</p>
                 <h3 class="text-3xl font-bold mt-4">--</h3>
                 <p class="text-sm text-gray-500 mt-3">Total des plants</p>
             </div>
 
-            <div class="bg-white rounded-xl p-5">
-                <p class="text-sm text-gray-500"> Valeur du stock</p>
+            <div class="rounded-xl p-5 bg-[#29db5ca9]">
+                <p class="text-sm text-gray-500">Valeur du stock</p>
                 <h3 class="text-3xl font-bold mt-4">--</h3>
                 <p class="text-sm text-gray-500 mt-3">Valorisation totale</p>
             </div>
 
         </section>
 
+        <section class="flex">
 
+            <section class="mt-8 flex-1 min-w-0">
 
-        <section class="mt-8">
+                <div class="flex justify-between items-center flex-wrap gap-3">
+                    <h2 class="font-bold text-xl">Inventaire des plantes</h2>
+                </div>
 
-            <div class="flex justify-between items-center flex-wrap gap-3">
-                <h2 class="font-bold text-xl">Inventaire des plantes</h2>
-                <button class="bg-[#1F573D] text-white px-4 py-2 rounded-lg">
-                    + Ajouter une plante
-                </button>
-            </div>
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <input
+                        type="search"
+                        placeholder="Rechercher par nom..."
+                        class="bg-white border rounded-lg p-3"
+                    >
 
-            <div class="flex flex-wrap gap-3 mt-5">
-                <input
-                    type="search"
-                    placeholder="Rechercher par nom..."
-                    class="bg-white border rounded-lg p-3"
-                >
+                    <select class="bg-white border rounded-lg p-3">
+                        <option>Toutes catégories</option>
+                    </select>
 
-                <select class="bg-white border rounded-lg p-3">
-                    <option>Toutes catégories</option>
-                </select>
+                    <select class="bg-white border rounded-lg p-3">
+                        <option>Trier : Nom A-Z</option>
+                    </select>
+                </div>
 
-                <select class="bg-white border rounded-lg p-3">
-                    <option>Trier : Nom A-Z</option>
-                </select>
-            </div>
+                <div id="plants-container"
+                    class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mt-6">
+                </div>
 
-            <div id="plants-container"
-                class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mt-6">
-            </div>
+            </section>
+
+            <aside class="mt-8 w-80  bg-white p-5 rounded-xl">
+
+                <h2 class="text-xl font-bold text-black">
+                    Ajouter une plante
+                </h2>
+
+                <form id="plant-form" class="mt-4 flex flex-col gap-3">
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Nom de la plante"
+                        class="border p-3"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        name="category"
+                        placeholder="Catégorie"
+                        class="border p-3"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        name="price"
+                        placeholder="Prix (DH)"
+                        class="border p-3"
+                        min="0"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        name="quantity"
+                        placeholder="Quantité"
+                        class="border  p-3"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        name="image"
+                        placeholder="Image URL"
+                        class="border p-3"
+                    >
+
+                    <button
+                        type="submit"
+                        class="bg-[#20e52dd8] text-white p-3  mt-2"
+                    >
+                        Ajouter
+                    </button>
+
+                </form>
+
+            </aside>
 
         </section>
 

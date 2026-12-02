@@ -7,7 +7,7 @@ export function renderPlants(Plants) {
                 <img 
                     src="${plant.image}" 
                     alt="${plant.name}"
-                    class="w-full h-40  rounded-md"
+                    class="w-full h-40"
                 >
 
                 <div class="p-2">
@@ -24,9 +24,13 @@ export function renderPlants(Plants) {
                         Quantity: ${plant.quantity}
                     </p>
 
-                    <p class="mt-1 font-semibold flex justify-end border border-b-emerald-600 rounded-lg bg-emerald-400 pr-2 ">
+                    <p class="mt-1 font-semibold flex justify-end border border-b-emerald-600 rounded-lg bg-emerald-400 pr-2">
                         Prix: ${plant.price} DH
                     </p>
+                    <div id="buttons" class="mt-3">
+                        <button id="Modif" class="bg-[#09cd1d] border rounded-lg " > Modifier </button>
+                        <button id="Suppression" class="bg-[#e30000] border rounded-lg "> Supprimer </button>
+                    </div>
                 </div>
 
             </article>
