@@ -3,7 +3,6 @@ export function validators(nom, qts, prix, image) {
     const qtsRegex = /^[1-9]\d*$/;
     const prixRegex = /^\d+([.,]\d{1,2})?$/;
     const imageRegex = /^https?:\/\/.+\.(jpg|jpeg|png|webp|gif)$/i;
-
     if (!nomRegex.test(nom)) {
         return {
             nomError: "Le nom doit contenir entre 2 et 40 caractères, commencer par une lettre et accepter uniquement les lettres, espaces, tirets et apostrophes."
