@@ -1,5 +1,5 @@
 
-import { DATA } from "./api.js";
+import { DATA , saveplant } from "./api.js";
 import { renderPlants } from "./render.js";
 import { validators } from "./validators.js";
 
@@ -8,10 +8,21 @@ const nomplant = document.getElementById("plant-nom");
 const prixplant = document.getElementById("plant-prix");
 const qtsplant = document.getElementById("plant-qts");
 const imgplant = document.getElementById("plant-image");
+const categoryplant = document.getElementById("plant-category");
 
 const plants = await DATA();
 
 renderPlants(plants.plants);
+const category = document.getElementById("plant-category");
+
+const categories = [...new Set(plants.plants.map(plant => plant.category))];
+
+categories.forEach(categ => {
+    const option = document.createElement("option");
+    option.value = categ;
+    option.textContent = categ;
+    category.append(option);
+});
 
 form.addEventListener("submit", (e) => {
     e.preventDefault();
