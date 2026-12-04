@@ -10,6 +10,9 @@ const qtsplant = document.getElementById("plant-qts");
 const imgplant = document.getElementById("plant-image");
 const categoryplant = document.getElementById("plant-category");
 const plantsContainer = document.getElementById("plants-container");
+const reference = document.getElementById("reference");
+const stock = document.getElementById("stock");
+const valeurstock = document.getElementById("valeurstock");
 
 const plants = await DATA();
 
