@@ -16,7 +16,7 @@ export function renderPlants(Plants) {
                     </h3>
 
                     <p class="text-gray-500 text-sm">
-                        ${plant.scientificName}
+                        ${plant.category}
                     </p>
 
 

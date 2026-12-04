@@ -1,4 +1,4 @@
-
+import { addPlant } from "./addplant.js";
 import { DATA , saveplant } from "./api.js";
 import { renderPlants } from "./render.js";
 import { validators } from "./validators.js";
@@ -43,5 +43,14 @@ form.addEventListener("submit", (e) => {
         return;
     }
 
-    console.log("Formulaire valide !");
+    const newplant = {
+        id: Date.now(),
+        name: nomplant.value,
+        category: categoryplant.value,
+        price: Number(prixplant.value),
+        quantity: Number(qtsplant.value),
+        image: imgplant.value
+    };
+
+    addPlant(plants, newplant, form);
 });
