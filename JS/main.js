@@ -9,6 +9,7 @@ const prixplant = document.getElementById("plant-prix");
 const qtsplant = document.getElementById("plant-qts");
 const imgplant = document.getElementById("plant-image");
 const categoryplant = document.getElementById("plant-category");
+const plantsContainer = document.getElementById("plants-container");
 
 const plants = await DATA();
 
@@ -53,4 +54,20 @@ form.addEventListener("submit", (e) => {
     };
 
     addPlant(plants, newplant, form);
+});
+
+plantsContainer.addEventListener("click", (e) => {
+
+    const button = e.target.closest('[data-action="delete"]');
+
+    if (button) {
+        const card = button.closest("article");
+        const id = card.dataset.id ;
+
+        plants.plants = plants.plants.filter(plant => plant.id !== id);
+        console.log("Clicked ID:", id);
+
+        saveplant(plants);
+        renderPlants(plants.plants);
+    }
 });

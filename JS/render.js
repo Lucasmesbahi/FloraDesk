@@ -27,9 +27,9 @@ export function renderPlants(Plants) {
                     <p class="mt-1 font-semibold flex justify-end border border-b-emerald-600 rounded-lg bg-emerald-400 pr-2">
                         Prix: ${plant.price} DH
                     </p>
-                    <div id="buttons" class="mt-3">
+                    <div class="buttons mt-3">
                         <button id="Modif" class="bg-[#09cd1d] border rounded-lg " > Modifier </button>
-                        <button id="Suppression" class="bg-[#e30000] border rounded-lg "> Supprimer </button>
+                        <button data-action="delete" class="bg-[#e30000] border rounded-lg "> Supprimer </button>
                     </div>
                 </div>
 

@@ -1,7 +1,6 @@
 export function validators(nom, qts, prix, image) {
     const nomRegex = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s'-]{1,39}$/;
-    const qtsRegex = /^[1-9]\d*$/;
-    const prixRegex = /^\d+([.,]\d{1,2})?$/;
+    const qtsRegex = /^[1-9]\d*$/;    const prixRegex = /^\d+([.,]\d{1,2})?$/;
     const imageRegex = /^https?:\/\/.+\.(jpg|jpeg|png|webp|gif)$/i;
     if (!nomRegex.test(nom)) {
         return {
