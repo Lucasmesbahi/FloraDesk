@@ -27,14 +27,12 @@ categories.forEach(categ => {
 
 form.addEventListener("submit", (e) => {
     e.preventDefault();
-
     const errors = validators(
         nomplant.value,
         qtsplant.value,
         prixplant.value,
         imgplant.value
     );
-
     document.getElementById("nomerror").textContent = errors.nomError || "";
     document.getElementById("qtserror").textContent = errors.qtsError || "";
     document.getElementById("prixerror").textContent = errors.prixError || "";
