@@ -2,6 +2,7 @@ import { addPlant } from "./addplant.js";
 import { DATA , saveplant } from "./api.js";
 import { renderPlants } from "./render.js";
 import { validators } from "./validators.js";
+import { updateDashboard } from "./dashboard.js";
 
 const form = document.getElementById("plant-form");
 const nomplant = document.getElementById("plant-nom");
@@ -54,6 +55,7 @@ form.addEventListener("submit", (e) => {
     };
 
     addPlant(plants, newplant, form);
+    updateDashboard(plants);
 });
 
 plantsContainer.addEventListener("click", (e) => {
@@ -69,5 +71,7 @@ plantsContainer.addEventListener("click", (e) => {
 
         saveplant(plants);
         renderPlants(plants.plants);
+        updateDashboard(plants);
     }
 });
+updateDashboard(plants);
