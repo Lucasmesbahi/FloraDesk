@@ -133,3 +133,5 @@ plantsContainer.addEventListener("click", (e) => {
         updateDashboard(plants);
     }
 });
+
+updateDashboard(plants);
