@@ -18,7 +18,17 @@ export function renderPlants(Plants) {
                     <p class="text-gray-500 text-sm">
                         ${plant.category}
                     </p>
+                    <p class="text-gray-700 text-sm">
+                        Nom scientifique : ${plant.scientificName}
+                    </p>
 
+                    <p class="text-gray-700 text-sm">
+                        Arrosage : ${plant.watering}
+                    </p>
+
+                    <p class="text-gray-700 text-sm">
+                        Exposition : ${plant.exposition}
+                    </p>
 
                     <p class="mt-3">
                         Quantity: ${plant.quantity}
@@ -28,8 +38,7 @@ export function renderPlants(Plants) {
                         Prix: ${plant.price} DH
                     </p>
                     <div class="buttons mt-3">
-                        <button id="Modif" class="bg-[#09cd1d] border rounded-lg " > Modifier </button>
-                        <button data-action="delete" class="bg-[#e30000] border rounded-lg "> Supprimer </button>
+                    <button data-action="edit" class="bg-[#09cd1d] border rounded-lg"> Modifier </button>                        <button data-action="delete" class="bg-[#e30000] border rounded-lg "> Supprimer </button>
                     </div>
                 </div>
 
