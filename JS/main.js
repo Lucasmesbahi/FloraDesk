@@ -11,7 +11,9 @@ const qtsplant = document.getElementById("plant-qts");
 const imgplant = document.getElementById("plant-image");
 const categoryplant = document.getElementById("plant-category");
 const plantsContainer = document.getElementById("plants-container");
-
+const scientificName = document.getElementById("Sientific");
+const expositionplant = document.getElementById("plant-exposition");
+const wateringplant = document.getElementById("plant-watering");
 const plants = await DATA();
 
 renderPlants(plants.plants);
@@ -25,6 +27,9 @@ categories.forEach(categ => {
     option.textContent = categ;
     category.append(option);
 });
+
+let editingId = null;
+const submitButton = form.querySelector('button[type="submit"]');
 
 form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -45,12 +50,45 @@ form.addEventListener("submit", (e) => {
         return;
     }
 
+    if (editingId !== null) {
+        plants.plants = plants.plants.map(plant => {
+            if (String(plant.id) === String(editingId)) {
+                return {
+                    ...plant,
+                    name: nomplant.value,
+                    scientificName: scientificName.value,
+                    category: categoryplant.value,
+                    exposition: expositionplant.value,
+                    watering: wateringplant.value,
+                    price: Number(prixplant.value),
+                    quantity: Number(qtsplant.value),
+                    image: imgplant.value
+                };
+            }
+
+            return plant;
+        });
+
+        saveplant(plants);
+        renderPlants(plants.plants);
+        updateDashboard(plants);
+
+        editingId = null;
+        form.reset();
+        submitButton.textContent = "Ajouter";
+
+        return;
+    }
+
     const newplant = {
         id: Date.now(),
         name: nomplant.value,
+        scientificName: scientificName.value,
         category: categoryplant.value,
-        price: Number(prixplant.value),
-        quantity: Number(qtsplant.value),
+        exposition: expositionplant.value,
+        watering: wateringplant.value,
+        price: (prixplant.value),
+        quantity: (qtsplant.value),
         image: imgplant.value
     };
 
@@ -61,12 +99,35 @@ form.addEventListener("submit", (e) => {
 plantsContainer.addEventListener("click", (e) => {
 
     const button = e.target.closest('[data-action="delete"]');
+    const editButton = e.target.closest('[data-action="edit"]');
+
+    if (editButton) {
+        const card = editButton.closest("article");
+        const id = card.dataset.id;
+
+        const plantToEdit = plants.plants.find(plant => String(plant.id) === id);
+
+        if (!plantToEdit) return;
+
+        editingId = plantToEdit.id;
+
+        nomplant.value = plantToEdit.name;
+        scientificName.value = plantToEdit.scientificName;
+        categoryplant.value = plantToEdit.category;
+        expositionplant.value = plantToEdit.exposition;
+        wateringplant.value = plantToEdit.watering;
+        prixplant.value = plantToEdit.price;
+        qtsplant.value = plantToEdit.quantity;
+        imgplant.value = plantToEdit.image;
+
+        submitButton.textContent = "Modifier";
+    }
 
     if (button) {
         const card = button.closest("article");
         const id = card.dataset.id ;
 
-        plants.plants = plants.plants.filter(plant => plant.id !== id);
+        plants.plants = plants.plants.filter(plant => String(plant.id) !== id);
         console.log("Clicked ID:", id);
 
         saveplant(plants);
@@ -74,4 +135,5 @@ plantsContainer.addEventListener("click", (e) => {
         updateDashboard(plants);
     }
 });
+
 updateDashboard(plants);
