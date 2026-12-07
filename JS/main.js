@@ -21,10 +21,10 @@ const category = document.getElementById("plant-category");
 
 const categories = [...new Set(plants.plants.map(plant => plant.category))];
 
-categories.forEach(categ => {
+categories.forEach(e => {
     const option = document.createElement("option");
-    option.value = categ;
-    option.textContent = categ;
+    option.value = e;
+    option.textContent = e;
     category.append(option);
 });
 
@@ -60,8 +60,8 @@ form.addEventListener("submit", (e) => {
                     category: categoryplant.value,
                     exposition: expositionplant.value,
                     watering: wateringplant.value,
-                    price: Number(prixplant.value),
-                    quantity: Number(qtsplant.value),
+                    price: prixplant.value,
+                    quantity: qtsplant.value,
                     image: imgplant.value
                 };
             }
@@ -69,9 +69,9 @@ form.addEventListener("submit", (e) => {
             return plant;
         });
 
-        saveplant(plants);
-        renderPlants(plants.plants);
-        updateDashboard(plants);
+        saveplant(plants)
+        renderPlants(plants.plants)
+        updateDashboard(plants)
 
         editingId = null;
         form.reset();
