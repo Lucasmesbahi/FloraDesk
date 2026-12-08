@@ -3,6 +3,7 @@ import { DATA , saveplant } from "./api.js";
 import { renderPlants } from "./render.js";
 import { validators } from "./validators.js";
 import { updateDashboard } from "./dashboard.js";
+import { searchPlants } from "./filter.js";
 
 const form = document.getElementById("plant-form");
 const nomplant = document.getElementById("plant-nom");
@@ -14,9 +15,17 @@ const plantsContainer = document.getElementById("plants-container");
 const scientificName = document.getElementById("Sientific");
 const expositionplant = document.getElementById("plant-exposition");
 const wateringplant = document.getElementById("plant-watering");
+const searchInput = document.getElementById("search-plant");
 const plants = await DATA();
 
-renderPlants(plants.plants);
+displayPlants();
+
+searchInput.addEventListener("input", displayPlants);
+
+function displayPlants() {
+    const result = searchPlants(plants.plants, searchInput.value);
+    renderPlants(result);
+}
 const category = document.getElementById("plant-category");
 
 const categories = [...new Set(plants.plants.map(plant => plant.category))];
@@ -68,7 +77,7 @@ form.addEventListener("submit", (e) => {
         });
 
         saveplant(plants)
-        renderPlants(plants.plants)
+        displayPlants();
         updateDashboard(plants)
 
         editingId = null;
@@ -91,6 +100,7 @@ form.addEventListener("submit", (e) => {
     };
 
     addPlant(plants, newplant, form);
+    displayPlants();
     updateDashboard(plants);
 });
 
@@ -129,7 +139,7 @@ plantsContainer.addEventListener("click", (e) => {
         console.log("Clicked ID:", id);
 
         saveplant(plants);
-        renderPlants(plants.plants);
+        displayPlants();;
         updateDashboard(plants);
     }
 });
