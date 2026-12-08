@@ -4,6 +4,7 @@ import { renderPlants } from "./render.js";
 import { validators } from "./validators.js";
 import { updateDashboard } from "./dashboard.js";
 import { searchPlants } from "./filter.js";
+import "./weather.js";
 
 const form = document.getElementById("plant-form");
 const nomplant = document.getElementById("plant-nom");
@@ -105,6 +106,7 @@ form.addEventListener("submit", (e) => {
                     quantity: qtsplant.value,
                     image: imgplant.value
                 };
+                
             }
 
             return plant;

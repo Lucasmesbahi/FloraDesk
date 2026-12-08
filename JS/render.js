@@ -1,3 +1,12 @@
+function checkStock(quantity) {
+    if (quantity < 6) {
+        return `<p class="text-red-600 font-bold mt-2">Stock critique !</p>`;
+    }
+    else {
+        return "";
+    }
+}
+
 export function renderPlants(Plants) {
     const plantsContainer = document.getElementById("plants-container")
     const plantsHTML = Plants.map((plant) =>{
@@ -34,11 +43,13 @@ export function renderPlants(Plants) {
                         Quantity: ${plant.quantity}
                     </p>
 
+                    ${checkStock(plant.quantity)}
+
                     <p class="mt-1 font-semibold flex justify-end border border-b-emerald-600 rounded-lg bg-emerald-400 pr-2">
                         Prix: ${plant.price} DH
                     </p>
                     <div class="buttons mt-3">
-                    <button data-action="edit" class="bg-[#09cd1d] border rounded-lg"> Modifier </button>                        <button data-action="delete" class="bg-[#e30000] border rounded-lg "> Supprimer </button>
+                    <button data-action="edit" class="bg-[#09cd1d] border rounded-lg p-2"> Modifier </button> <button data-action="delete" class="bg-[#e30000] border rounded-lg p-2"> Supprimer </button>
                     </div>
                 </div>
 

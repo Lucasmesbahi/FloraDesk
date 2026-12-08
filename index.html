@@ -43,6 +43,34 @@
                 <h3 id="valeurstock" class="text-3xl font-bold mt-4"></h3>
                 <p class="text-sm text-gray-500 mt-3">Valorisation totale</p>
             </div>
+            <div class="rounded-xl p-5 bg-[#8bd5e8]">
+            <p class="text-sm text-gray-700">Météo</p>
+
+            <input
+                type="text"
+                id="weather-city"
+                placeholder="Nom de la ville"
+                value="Casablanca"
+                class="w-full p-2 mt-3 rounded-lg"
+            >
+
+            <button
+                id="weather-button"
+                class="bg-[#1F573D] text-white p-2 rounded-lg mt-2"
+            >
+                Voir la météo
+            </button>
+
+            <h3 id="weather-temp" class="text-3xl font-bold mt-4">-- °C</h3>
+
+            <p id="weather-wind" class="text-sm mt-2">Vent : -- km/h</p>
+
+            <p id="weather-rain" class="text-sm mt-1">Précipitations : -- mm</p>
+
+            <p id="weather-advice" class="text-sm font-bold mt-3"></p>
+
+            <p id="weather-error" class="text-sm text-red-700 mt-2"></p>
+        </div>
         </section>
         <section class="flex flex-col lg:flex-row">
                 <section class="mt-8 flex-1 min-w-0">
