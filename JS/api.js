@@ -1,6 +1,6 @@
 const API = "./data/data.json"
 
-export let splant = []
+let splant = []
 
 export function saveplant(splant) {
     localStorage.setItem("splant", JSON.stringify(splant))

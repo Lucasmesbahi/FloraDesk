@@ -142,7 +142,7 @@ form.addEventListener("submit", (e) => {
 
 plantsContainer.addEventListener("click", (e) => {
 
-    const button = e.target.closest('[data-action="delete"]');
+    const deletebutton = e.target.closest('[data-action="delete"]');
     const editButton = e.target.closest('[data-action="edit"]');
 
     if (editButton) {
@@ -167,17 +167,20 @@ plantsContainer.addEventListener("click", (e) => {
         submitButton.textContent = "Modifier";
     }
 
-    if (button) {
-        const card = button.closest("article");
+if (deletebutton) {
+    const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+
+    if (confirmation) {
+        const card = deletebutton.closest("article");
         const id = card.dataset.id;
 
         plants.plants = plants.plants.filter(plant => String(plant.id) !== id);
-        console.log("Clicked ID:", id);
 
         saveplant(plants);
         displayPlants();
         updateDashboard(plants);
     }
+}
 });
 
 updateDashboard(plants);
